@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-coral: #E85D3F;
+  --color-loft: #FAF6F0;
+  --color-espresso: #221F1D;
+  --color-sage: #3D6B52;
+  --color-amber: #F4A236;
+
+  --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #221F1D;
+    color: #FAF6F0;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #E85D3F;
+  }
+}
+
+.font-display {
+  font-family: var(--font-heading);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth CSS fallback ambient gradients synchronized to Soréa Studio Modes */
+.sorea-ambient-calm {
+  background:
+    radial-gradient(62% 54% at 72% 24%, rgba(244, 162, 54, 0.28) 0%, rgba(244, 162, 54, 0) 70%),
+    radial-gradient(50% 48% at 24% 78%, rgba(61, 107, 82, 0.34) 0%, rgba(61, 107, 82, 0) 72%),
+    #1A1715;
+}
+
+.sorea-ambient-flow {
+  background:
+    radial-gradient(64% 52% at 68% 22%, rgba(250, 246, 240, 0.22) 0%, rgba(250, 246, 240, 0) 72%),
+    radial-gradient(48% 44% at 22% 72%, rgba(244, 162, 54, 0.14) 0%, rgba(244, 162, 54, 0) 70%),
+    #1D1A18;
+}
+
+.sorea-ambient-power {
+  background:
+    radial-gradient(58% 50% at 74% 26%, rgba(232, 93, 63, 0.36) 0%, rgba(232, 93, 63, 0) 68%),
+    radial-gradient(44% 44% at 20% 76%, rgba(120, 34, 22, 0.30) 0%, rgba(34, 31, 29, 0) 72%),
+    #161413;
+}
+
+.sorea-ambient-play {
+  background:
+    radial-gradient(52% 48% at 74% 22%, rgba(232, 93, 63, 0.30) 0%, rgba(232, 93, 63, 0) 68%),
+    radial-gradient(46% 46% at 32% 74%, rgba(244, 162, 54, 0.26) 0%, rgba(244, 162, 54, 0) 68%),
+    radial-gradient(44% 44% at 18% 28%, rgba(61, 107, 82, 0.28) 0%, rgba(61, 107, 82, 0) 70%),
+    #1A1715;
+}

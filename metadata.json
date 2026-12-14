@@ -1,0 +1,8 @@
+{
+  "name": "Soréa — Hybrid Music-Powered Yoga Studio & Live Online Platform",
+  "description": "Mumbai's hybrid music-powered indoor yoga loft and live online yoga platform across HEAL, BUILD, and PLAY with an interactive 3D ambient experience.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

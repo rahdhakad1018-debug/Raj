@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private member account profile and hybrid membership credit balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "activePackName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "activePackScope": {
+          "type": "string",
+          "enum": ["ONLINE_ONLY", "STUDIO_ONLY", "HYBRID_ALL", "PERSONAL_1ON1"]
+        },
+        "remainingCredits": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "activePackName", "activePackScope", "remainingCredits", "updatedAt"]
+    },
+    "EncryptedSafetyNote": {
+      "title": "EncryptedSafetyNote",
+      "description": "AES-256-GCM encrypted optional participant safety note isolated from host summaries.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "assignedCoachId": { "type": "string", "maxLength": 64 },
+        "ciphertextBase64": { "type": "string", "maxLength": 4096 },
+        "ivBase64": { "type": "string", "maxLength": 64 },
+        "algorithm": { "type": "string", "enum": ["AES-256-GCM"] },
+        "createdAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "bookingId",
+        "assignedCoachId",
+        "ciphertextBase64",
+        "ivBase64",
+        "algorithm",
+        "createdAtIso",
+        "createdAt"
+      ]
+    },
+    "BookingRecord": {
+      "title": "BookingRecord",
+      "description": "Confirmed or waitlisted In-Studio Mumbai or Online Live session booking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "slotId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "trackId": { "type": "string", "maxLength": 64 },
+        "trackName": { "type": "string", "maxLength": 120 },
+        "pillar": { "type": "string", "enum": ["HEAL", "BUILD", "PLAY"] },
+        "format": { "type": "string", "enum": ["TRIAL", "PERSONAL_1ON1", "GROUP", "FUN_FITNESS", "CORPORATE"] },
+        "deliveryMode": { "type": "string", "enum": ["OFFLINE_STUDIO", "ONLINE_LIVE"] },
+        "ambientPreset": { "type": "string", "enum": ["CALM", "FLOW", "POWER", "PLAY"] },
+        "coachId": { "type": "string", "maxLength": 64 },
+        "coachName": { "type": "string", "maxLength": 80 },
+        "studioZone": { "type": "string", "maxLength": 120 },
+        "dateIso": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "startTimestampMs": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["CONFIRMED", "WAITLISTED", "WAITLIST_CLAIM_HOLD", "CANCELLED", "LATE_CANCEL", "NO_SHOW", "COMPLETED"]
+        },
+        "paymentMethod": { "type": "string", "enum": ["RAZORPAY_UPI", "RAZORPAY_CARD", "PACK_CREDIT", "TRIAL_PASS"] },
+        "amountPaidInr": { "type": "number" },
+        "videoRoomId": { "type": "string", "maxLength": 128 },
+        "incognitoDefault": { "type": "boolean" },
+        "healClearanceConfirmed": { "type": "boolean" },
+        "consultationRequested": { "type": "boolean" },
+        "hasEncryptedSafetyNote": { "type": "boolean" },
+        "waitlistPosition": { "type": "number" },
+        "createdAtIso": { "type": "string", "maxLength": 40 },
+        "updatedAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slotId",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "trackId",
+        "trackName",
+        "pillar",
+        "format",
+        "deliveryMode",
+        "ambientPreset",
+        "coachId",
+        "coachName",
+        "studioZone",
+        "dateIso",
+        "startTime",
+        "startTimestampMs",
+        "durationMinutes",
+        "status",
+        "paymentMethod",
+        "amountPaidInr",
+        "incognitoDefault",
+        "healClearanceConfirmed",
+        "consultationRequested",
+        "hasEncryptedSafetyNote",
+        "createdAtIso",
+        "updatedAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExpressWaitlistEntry": {
+      "title": "ExpressWaitlistEntry",
+      "description": "Mumbai 10-Minute Express neighbourhood pin-code demand waitlist.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "contact": { "type": "string", "maxLength": 120 },
+        "neighbourhood": {
+          "type": "string",
+          "enum": ["Andheri", "Goregaon", "Bandra", "Powai", "Malad", "Borivali"]
+        },
+        "pinCode": { "type": "string", "pattern": "^[0-9]{6}$", "maxLength": 6 },
+        "preferredTime": { "type": "string", "maxLength": 40 },
+        "dpdpConsent": { "type": "boolean" },
+        "createdAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "contact",
+        "neighbourhood",
+        "pinCode",
+        "preferredTime",
+        "dpdpConsent",
+        "createdAtIso",
+        "createdAt"
+      ]
+    },
+    "EnquiryRecord": {
+      "title": "EnquiryRecord",
+      "description": "Smart enquiry lead for Injury-Aware, Personal 1-on-1, Online Custom Batch, or Corporate Yoga.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "category": {
+          "type": "string",
+          "enum": ["INJURY_AWARE", "PERSONAL_1ON1", "ONLINE_CUSTOM_BATCH", "CORPORATE"]
+        },
+        "deliveryPreference": { "type": "string", "enum": ["OFFLINE_STUDIO", "ONLINE_LIVE", "HYBRID"] },
+        "message": { "type": "string", "maxLength": 1500 },
+        "status": {
+          "type": "string",
+          "enum": ["NEW", "CONTACTED", "CONSULTATION_BOOKED", "CONVERTED"]
+        },
+        "dpdpConsent": { "type": "boolean" },
+        "createdAtIso": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "email",
+        "phone",
+        "category",
+        "deliveryPreference",
+        "message",
+        "status",
+        "dpdpConsent",
+        "createdAtIso",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private member account profile and pack credit entitlements (PII isolated to owner/admin)."
+    },
+    "/users/{userId}/private_safety_notes/{noteId}": {
+      "schema": { "$ref": "#/entities/EncryptedSafetyNote" },
+      "description": "AES-256-GCM encrypted participant safety notes isolated strictly to owner and admin."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRecord" },
+      "description": "Member bookings across In-Studio Mumbai and Online Live classrooms."
+    },
+    "/express_waitlist/{entryId}": {
+      "schema": { "$ref": "#/entities/ExpressWaitlistEntry" },
+      "description": "Mumbai 10-Minute Express pin-code waitlist entries with explicit DPDP consent."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryRecord" },
+      "description": "Injury-Aware, 1-on-1, Online Custom Batch, and Corporate lead pipeline."
+    }
+  }
+}
